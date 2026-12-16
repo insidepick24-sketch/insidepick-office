@@ -325,7 +325,7 @@
     .rooms{grid-template-columns:1fr}
     .mnav{font-size:12px;padding:9px 6px;gap:4px}
     .mnav .mn-ico{font-size:13px}
-    .chat-list{max-height:none;min-height:240px}
+    .chat-list{max-height:60vh;min-height:220px}
     .floor-top{gap:6px}
     .floor-meta{width:100%;margin-left:0;justify-content:center}
   }
@@ -471,8 +471,8 @@
         <!-- 1. 대표실 -->
         <article class="room ceo" id="room-ceo" data-goto="승인대기(CY2)" tabindex="0" role="button" aria-label="대표실 — 승인대기 목록 열기">
           <div class="room-head">
-            <span class="alert-dot" aria-hidden="true"></span>
             <span class="room-name">👑 대표실</span>
+            <span class="alert-dot" aria-hidden="true"></span>
             <span class="room-who who-ceo">차차</span>
             <span class="room-stat" id="stat-ceo">승인대기 <b>0</b></span>
           </div>
@@ -665,23 +665,17 @@
               <g class="breathe">
                 <ellipse cx="91" cy="151" rx="26" ry="4" fill="#BFD0E2" opacity=".55"/>
                 <rect x="68" y="94" width="46" height="58" rx="22" fill="#8AD39A" stroke="#5FBB77" stroke-width="2"/>
-                <ellipse cx="91" cy="130" rx="14" ry="16" fill="#A6E0B2" opacity=".55"/>
+                <ellipse cx="91" cy="137" rx="13" ry="11" fill="#A6E0B2" opacity=".55"/>
                 <g fill="#6FC783">
                   <circle cx="69.5" cy="112" r="2.8"/><circle cx="69.5" cy="132" r="2.8"/>
                   <circle cx="112.5" cy="116" r="2.8"/><circle cx="112.5" cy="136" r="2.8"/>
                 </g>
-                <circle cx="78" cy="114" r="2.8" fill="#FFB3B3" opacity=".5"/>
-                <circle cx="104" cy="114" r="2.8" fill="#FFB3B3" opacity=".5"/>
+                <circle cx="76" cy="112" r="2.6" fill="#FFB3B3" opacity=".5"/>
+                <circle cx="106" cy="112" r="2.6" fill="#FFB3B3" opacity=".5"/>
                 <!-- ㅎ 얼굴 -->
-                <circle cx="83" cy="102" r="2" fill="#1F5C3A"/>
-                <circle cx="99" cy="102" r="2" fill="#1F5C3A"/>
-                <rect x="81" y="107.5" width="20" height="3.4" rx="1.7" fill="#1F5C3A"/>
-                <rect x="85" y="114.5" width="12" height="3.2" rx="1.6" fill="#1F5C3A"/>
-                <circle cx="91" cy="127" r="6.4" fill="none" stroke="#1F5C3A" stroke-width="2.8"/>
-                <!-- 헤드폰 -->
-                <path d="M64 104a27 27 0 0 1 54 0" stroke="#33455F" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                <rect x="57" y="99" width="9" height="20" rx="4.5" fill="#33455F"/>
-                <rect x="116" y="99" width="9" height="20" rx="4.5" fill="#33455F"/>
+                <rect x="80" y="99" width="22" height="3.6" rx="1.8" fill="#1F5C3A"/>
+                <rect x="85" y="106.5" width="12" height="3.4" rx="1.7" fill="#1F5C3A"/>
+                <circle cx="91" cy="118.5" r="6" fill="none" stroke="#1F5C3A" stroke-width="3"/>
               </g>
               <!-- 편집 모니터 -->
               <rect x="140" y="90" width="98" height="60" rx="6" fill="#26313F"/>
@@ -737,12 +731,11 @@
                 <rect x="26" y="-14" width="4" height="6" fill="#E9B23F"/>
                 <rect x="21" y="-8" width="14" height="3.6" rx="1.4" fill="#E9B23F"/>
               </g>
-              <!-- 플레이 배지 -->
-              <g transform="translate(58,112)">
-                <g class="glow floaty">
-                  <circle r="17" fill="#fff" stroke="#8ED9AE" stroke-width="2.5"/>
-                  <path d="M-4 -7.5l12 7.5-12 7.5Z" fill="#37A97A"/>
-                </g>
+              <!-- 공개 영상 액자 -->
+              <g transform="translate(150,24)">
+                <rect width="46" height="36" rx="6" fill="#fff" stroke="#D7EEDF" stroke-width="3"/>
+                <g class="glow"><path d="M19 10l11 8-11 8Z" fill="#37A97A"/></g>
+                <rect x="10" y="28.5" width="26" height="2.6" rx="1.3" fill="#E3F2E9"/>
               </g>
               <!-- 소파 -->
               <g transform="translate(96,118)">
