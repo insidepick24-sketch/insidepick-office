@@ -35,7 +35,7 @@ https://insidepick24-sketch.github.io/insidepick-office/
 /studio
  ├─ tasks/<작업ID>
  │   ├─ id               "ep44"                       작업 ID(문자열)
- │   ├─ title            "크리스마스 케이크 | 사전예약 30% 할인의 함정"
+ │   ├─ title            "크리스마스 케이크 마감일 12/16·17·19·20·22, 최대 30% 다 받는 법"
  │   ├─ platform         "youtube" | "instagram" | "both"
  │   ├─ topic            주제 한 줄
  │   ├─ hook_3s          첫 3초 훅(0.0초에 말할 문장)
