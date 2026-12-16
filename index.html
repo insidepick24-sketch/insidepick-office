@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인사이드픽 협업 오피스</title>
+<meta name="description" content="뮤즈 · 피클 · CY2 협업 오피스 (인사이드픽)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --line:#E6EAF2; --ink:#141A24; --sub:#5C6B82;
+    --blue:#1F6BFF; --blue-soft:#EAF1FF; --coral:#FF5A47; --coral-soft:#FFEDEA;
+    --green:#12A76B; --green-soft:#E6F7EF; --amber:#B7791F; --amber-soft:#FFF4E0;
+    --violet:#6B4EFF; --violet-soft:#EEEAFF; --gray-soft:#EDF0F5;
+    --radius:16px; --shadow:0 2px 10px rgba(20,26,36,.06), 0 1px 2px rgba(20,26,36,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+  a{color:var(--blue)}
+
+  /* header */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#4F93FF);display:grid;place-items:center;color:#fff;font-weight:800; font-size:17px; box-shadow:0 4px 12px rgba(31,107,255,.25)}
+  h1{font-size:20px;margin:0;letter-spacing:-.3px}
+  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--sub)}
+  .sync{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#B9C2D0;transition:background .3s}
+  .dot.live{background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  .dot.off{background:var(--coral)}
+
+  /* role banner */
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .role{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
+  .role h3{margin:0 0 4px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+  .role .who{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
+  .role p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.45}
+  .r-muse .who{background:var(--violet-soft);color:var(--violet)}
+  .r-pickle .who{background:var(--blue-soft);color:var(--blue)}
+  .r-cy2 .who{background:var(--amber-soft);color:var(--amber)}
+
+  /* counts */
+  .counts{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:16px}
+  .count{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s}
+  .count:hover{transform:translateY(-1px);border-color:#CFDAEE}
+  .count b{display:block;font-size:22px;line-height:1.15;letter-spacing:-.5px}
+  .count span{font-size:11.5px;color:var(--sub);display:block;margin-top:2px}
+  .count.all b{color:var(--ink)} .count.c1 b{color:var(--violet)} .count.c2 b{color:var(--amber)}
+  .count.c3 b{color:var(--blue)} .count.c4 b{color:#0E8F8F} .count.c5 b{color:var(--green)}
+
+  /* toolbar */
+  .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .editor{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
+  select,input,textarea{font:inherit;font-size:13.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;width:100%}
+  select:focus,input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .editor select{width:auto;padding:7px 10px;font-size:12.5px}
+  .btn{font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:9px 15px;border:1px solid transparent;cursor:pointer;background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.blue{background:var(--blue)}
+  .btn.small{font-size:12px;padding:6px 11px;border-radius:9px}
+  .btn:disabled{opacity:.5;cursor:default}
+
+  /* tasks */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 16px}
+  .task.pending{border-color:#F7CE8B;background:linear-gradient(180deg,#FFFCF5,#fff 90px)}
+  .task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .tid{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.4px}
+  .plat{font-size:11px;font-weight:700;color:var(--sub);background:var(--gray-soft);padding:2px 7px;border-radius:6px;margin-left:6px}
+  .task h2{font-size:16px;margin:5px 0 0;letter-spacing:-.2px;line-height:1.35}
+  .badge{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .s-기획{background:var(--violet-soft);color:var(--violet)}
+  .s-승인{background:var(--amber-soft);color:var(--amber)}
+  .s-제작{background:var(--blue-soft);color:var(--blue)}
+  .s-준비{background:#E2F5F5;color:#0E8F8F}
+  .s-완료{background:var(--green-soft);color:var(--green)}
+  .kv{margin-top:11px;font-size:13px}
+  .kv .k{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.2px;display:block;margin-bottom:2px}
+  .kv .v{color:var(--ink)}
+  .kv + .kv{margin-top:9px;border-top:1px dashed #EDF0F6;padding-top:9px}
+  .hook{background:#FAFBFE;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px}
+  .hook .k{color:var(--sub)}
+  details{margin-top:11px;border-top:1px solid var(--line);padding-top:9px}
+  summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--sub);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--blue)}
+  details[open] summary::before{content:"▾ "}
+  .script{white-space:pre-wrap;font-size:12.5px;color:#2C3748;background:#FAFBFE;border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:9px;line-height:1.6}
+  .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .edit{margin-top:10px;display:grid;gap:8px}
+  .edit label{font-size:11px;font-weight:700;color:var(--sub);display:block;margin-bottom:3px}
+  .edit textarea{min-height:64px;resize:vertical}
+  .meta{font-size:11.5px;color:#8A97AB;margin-top:10px}
+
+  /* memos */
+  .section-title{font-size:15px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  .section-title small{font-size:11.5px;color:var(--sub);font-weight:500}
+  .memos{display:grid;gap:9px}
+  .memo{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
+  .memo .mh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .author{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+  .a-뮤즈{background:var(--violet-soft);color:var(--violet)}
+  .a-피클{background:var(--blue-soft);color:var(--blue)}
+  .a-CY2{background:var(--amber-soft);color:var(--amber)}
+  .memo time{font-size:11px;color:#8A97AB}
+  .memo p{margin:0;font-size:13px;white-space:pre-wrap;color:#2C3748}
+  .memo-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:grid;gap:9px;margin-bottom:12px}
+
+  /* add task */
+  .addbox{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden}
+  .addbox > summary{padding:15px 16px;font-size:14px;font-weight:700;color:var(--ink);border-top:none}
+  .addbox > summary::before{content:"＋ "}
+  .addbox[open] > summary::before{content:"− "}
+  .addbox .inner{padding:0 16px 16px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .addbox .inner .full{grid-column:1/-1}
+  .hint{font-size:11.5px;color:#8A97AB}
+  footer{margin-top:30px;font-size:11.5px;color:#8A97AB;text-align:center;line-height:1.8}
+  footer code{background:#EDF0F5;padding:1px 5px;border-radius:5px;font-size:11px}
+
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--sub);font-size:13px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#141A24;color:#fff;font-size:13px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:820px){
+    .roles{grid-template-columns:1fr}
+    .counts{grid-template-columns:repeat(3,1fr)}
+    h1{font-size:18px}
+    .addbox .inner{grid-template-columns:1fr}
+  }
+  @media (max-width:430px){
+    .wrap{padding:14px 12px 54px}
+    .counts{grid-template-columns:repeat(2,1fr)}
+    .task{padding:13px 13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">IP</div>
+      <div>
+        <h1>인사이드픽 협업 오피스</h1>
+        <p>뮤즈 · 피클 · CY2가 함께 쓰는 실시간 작업 보드</p>
+      </div>
+    </div>
+    <div class="sync"><span class="dot" id="dot"></span><span id="syncText">연결 중…</span></div>
+  </header>
+
+  <section class="roles">
+    <div class="role r-muse">
+      <h3><span class="who">뮤즈</span> 기획</h3>
+      <p>주제 고르기 · 첫 3초 훅 · 제목 · 성과 진단</p>
+    </div>
+    <div class="role r-pickle">
+      <h3><span class="who">피클</span> 제작</h3>
+      <p>영상 제작 · 업로드 준비 · 업로드 결과 기록</p>
+    </div>
+    <div class="role r-cy2">
+      <h3><span class="who">CY2</span> 최종 승인</h3>
+      <p>승인대기 항목을 확인하고 최종 승인</p>
+    </div>
+  </section>
+
+  <section class="counts" id="counts"></section>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="bar">
+    <div class="editor">
+      <span>지금 쓰는 사람</span>
+      <select id="who">
+        <option value="muse">뮤즈</option>
+        <option value="pickle">피클</option>
+        <option value="cy2">CY2</option>
+      </select>
+    </div>
+    <button class="btn ghost small" id="refresh">새로고침</button>
+  </div>
+
+  <section class="grid" id="tasks"></section>
+
+  <details class="addbox" id="addbox">
+    <summary>새 작업 추가</summary>
+    <div class="inner">
+      <div><label class="hint">작업 ID</label><input id="f-id" placeholder="ep50"></div>
+      <div><label class="hint">플랫폼</label>
+        <select id="f-platform">
+          <option value="youtube">youtube</option>
+          <option value="instagram">instagram</option>
+          <option value="both" selected>both</option>
+        </select>
+      </div>
+      <div class="full"><label class="hint">제목</label><input id="f-title" placeholder="주제 | 결론이 보이는 제목"></div>
+      <div class="full"><label class="hint">주제</label><input id="f-topic" placeholder="무엇을 말하는 편인지 한 줄"></div>
+      <div class="full"><label class="hint">첫 3초 훅</label><input id="f-hook" placeholder="0~3초에 말할 문장"></div>
+      <div class="full"><label class="hint">대본 (선택)</label><textarea id="f-script" placeholder="씬별 대본 또는 요약"></textarea></div>
+      <div><label class="hint">상태</label>
+        <select id="f-status">
+          <option>기획중(뮤즈)</option>
+          <option>승인대기(CY2)</option>
+          <option>제작중(피클)</option>
+          <option>업로드준비완료</option>
+          <option>업로드완료</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end"><button class="btn blue" id="addTask" style="width:100%">작업 추가</button></div>
+    </div>
+  </details>
+
+  <h2 class="section-title">협업 메모 <small>타임라인</small></h2>
+  <div class="memo-form">
+    <textarea id="memoText" placeholder="뮤즈·피클·CY2에게 남길 메모" style="min-height:70px"></textarea>
+    <div style="display:flex;justify-content:flex-end"><button class="btn blue small" id="addMemo">메모 남기기</button></div>
+  </div>
+  <section class="memos" id="memos"></section>
+
+  <footer>
+    공유 DB · Firebase Realtime Database<br>
+    <code id="dbUrl"></code><br>
+    개인정보·비밀번호·API 키는 저장하지 않습니다. 작업·주제·대본·상태·업로드 결과·성과 메모만.<br>
+    <a href="./muse-prompt.txt" target="_blank" rel="noopener">뮤즈 연동 가이드(복사용)</a>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 설정 ===== */
+const DB_URL = "https://insidepick-office-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ROOT = DB_URL + "/studio";
+const STATUSES = ["기획중(뮤즈)","승인대기(CY2)","제작중(피클)","업로드준비완료","업로드완료"];
+/* 흐름: 기획중(뮤즈) → 승인대기(CY2) → (CY2 승인) 제작중(피클) → 업로드준비완료 → 업로드완료 */
+const statusClass = s => s.startsWith("기획") ? "s-기획" : s.startsWith("승인") ? "s-승인" : s.startsWith("제작") ? "s-제작" : s.startsWith("업로드준비") ? "s-준비" : "s-완료";
+const WHO_BY_STATUS = {"기획중(뮤즈)":"muse","승인대기(CY2)":"muse","제작중(피클)":"pickle","업로드준비완료":"pickle","업로드완료":"pickle"};
+
+let DATA = {tasks:{}, memos:{}};
+let FILTER = "전체";
+let es = null;
+
+const el = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nowISO = () => new Date().toLocaleString("sv-SE",{timeZone:"Asia/Seoul"}).replace(" ","T") + "+09:00";
+const whoLabel = w => ({muse:"뮤즈",pickle:"피클",cy2:"CY2"}[w] || w);
+
+function toast(msg){ const t = el("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove("show"), 2200); }
+function setSync(state, text){ const d = el("dot"); d.className = "dot " + (state==="live"?"live":state==="off"?"off":""); el("syncText").textContent = text; }
+
+/* ===== 읽기 ===== */
+async function load(){
+  try{
+    const r = await fetch(ROOT + ".json", {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    DATA = {tasks:(j&&j.tasks)||{}, memos:(j&&j.memos)||{}};
+    render();
+    setSync("live","실시간 연결됨");
+  }catch(e){
+    setSync("off","연결 실패 · 새로고침 필요");
+    toast("데이터를 못 불러왔어요: " + e.message);
+  }
+}
+
+/* 실시간 스트리밍(EventSource) — 막히면 15초 폴링으로 대체 */
+function connectLive(){
+  if(es){ try{es.close();}catch(_){} }
+  try{
+    es = new EventSource(ROOT + ".json");
+    es.addEventListener("put", ev => {
+      const p = JSON.parse(ev.data);
+      DATA = {tasks:(p.data&&p.data.tasks)||{}, memos:(p.data&&p.data.memos)||{}};
+      render(); setSync("live","실시간 연결됨");
+    });
+    es.addEventListener("patch", ev => { load(); });
+    es.onerror = () => { setSync("off","재연결 중…"); };
+    es.onopen = () => setSync("live","실시간 연결됨");
+  }catch(e){ /* EventSource 미지원 시 폴링만 */ }
+  setInterval(() => { if(!es || es.readyState !== 1) load(); }, 15000);
+}
+
+/* ===== 쓰기 ===== */
+async function patch(path, body, okMsg){
+  try{
+    const r = await fetch(ROOT + path, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    if(okMsg) toast(okMsg);
+    return true;
+  }catch(e){ toast("저장 실패: " + e.message); return false; }
+}
+async function put(path, body, okMsg){
+  try{
+    const r = await fetch(ROOT + path, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    if(okMsg) toast(okMsg);
+    return true;
+  }catch(e){ toast("저장 실패: " + e.message); return false; }
+}
+async function post(path, body, okMsg){
+  try{
+    const r = await fetch(ROOT + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    if(okMsg) toast(okMsg);
+    return true;
+  }catch(e){ toast("저장 실패: " + e.message); return false; }
+}
+const me = () => el("who").value;
+
+/* 작업 상태 변경 */
+async function setStatus(id, status){
+  const task = DATA.tasks[id] || {};
+  const ok = await patch("/tasks/" + id + ".json",
+    {status, updated_by: WHO_BY_STATUS[status] || me(), updated_at: nowISO()}, "상태를 '" + status + "'로 바꿨어요");
+  if(ok){ task.status = status; render(); }
+}
+async function approve(id){ await setStatus(id, "제작중(피클)"); }
+
+/* 업로드 결과 / 성과 메모 저장 */
+async function saveNote(id){
+  const ue = el("up-"+id), pe = el("pm-"+id);
+  const ok = await patch("/tasks/" + id + ".json",
+    {upload_result: ue ? ue.value : "", performance_memo: pe ? pe.value : "", updated_by: me(), updated_at: nowISO()}, "기록을 저장했어요");
+  if(ok) load();
+}
+
+/* 새 작업 */
+async function addTask(){
+  const id = el("f-id").value.trim();
+  const title = el("f-title").value.trim();
+  if(!id || !title){ toast("작업 ID와 제목은 꼭 넣어 주세요"); return; }
+  if(DATA.tasks[id]){ toast("이미 있는 작업 ID예요: " + id); return; }
+  const status = el("f-status").value;
+  const body = {
+    id, title,
+    platform: el("f-platform").value,
+    topic: el("f-topic").value.trim(),
+    hook_3s: el("f-hook").value.trim(),
+    script: el("f-script").value.trim(),
+    status,
+    upload_result: "",
+    performance_memo: "",
+    updated_by: me(),
+    updated_at: nowISO()
+  };
+  if(await put("/tasks/" + id + ".json", body, id + " 작업을 추가했어요")){
+    ["f-id","f-title","f-topic","f-hook","f-script"].forEach(k => el(k).value = "");
+    load();
+  }
+}
+
+/* 새 메모 */
+async function addMemo(){
+  const msg = el("memoText").value.trim();
+  if(!msg){ toast("메모 내용을 적어 주세요"); return; }
+  if(await post("/memos.json", {author: whoLabel(me()), message: msg, created_at: nowISO()}, "메모를 남겼어요")){
+    el("memoText").value = "";
+    load();
+  }
+}
+
+/* ===== 그리기 ===== */
+function render(){
+  const tasks = Object.values(DATA.tasks||{}).sort((a,b)=> String(b.updated_at||"").localeCompare(String(a.updated_at||"")));
+
+  /* 카운트 */
+  const cnt = { "전체": tasks.length };
+  STATUSES.forEach(s => cnt[s] = tasks.filter(t => t.status === s).length);
+  el("counts").innerHTML =
+    `<div class="count all" data-f="전체"><b>${cnt["전체"]}</b><span>전체 작업</span></div>` +
+    STATUSES.map((s,i)=>`<div class="count c${i+1}" data-f="${esc(s)}"><b>${cnt[s]}</b><span>${esc(s)}</span></div>`).join("");
+
+  /* 탭 */
+  el("tabs").innerHTML = ["전체", ...STATUSES].map(s =>
+    `<button class="tab ${FILTER===s?"on":""}" data-f="${esc(s)}">${s==="전체"?"전체":esc(s)}${s==="전체"?"":` ${cnt[s]}`}</button>`).join("");
+
+  /* 작업 카드 */
+  const list = FILTER === "전체" ? tasks : tasks.filter(t => t.status === FILTER);
+  el("tasks").innerHTML = list.length ? list.map(t => {
+    const st = t.status || "기획중(뮤즈)";
+    const pending = st === "승인대기(CY2)";
+    return `<article class="task ${pending?"pending":""}">
+      <div class="task-top">
+        <div>
+          <div><span class="tid">${esc(t.id||"")}</span><span class="plat">${esc(t.platform||"")}</span></div>
+          <h2>${esc(t.title||"(제목 없음)")}</h2>
+        </div>
+        <span class="badge ${statusClass(st)}">${esc(st)}</span>
+      </div>
+
+      <div class="kv"><span class="k">주제</span><span class="v">${esc(t.topic||"—")}</span></div>
+      <div class="kv"><span class="k">첫 3초 훅</span><div class="hook">${esc(t.hook_3s||"—")}</div></div>
+      ${t.upload_result ? `<div class="kv"><span class="k">업로드 결과</span><span class="v">${esc(t.upload_result)}</span></div>` : ""}
+      ${t.performance_memo ? `<div class="kv"><span class="k">성과 메모</span><span class="v">${esc(t.performance_memo)}</span></div>` : ""}
+
+      ${t.script ? `<details><summary>대본 펼치기</summary><div class="script">${esc(t.script)}</div></details>` : ""}
+
+      <div class="actions">
+        ${pending ? `<button class="btn blue small" data-approve="${esc(t.id)}">CY2 승인 → 제작중</button>` : ""}
+        <select class="btn ghost small" data-status="${esc(t.id)}" style="width:auto">
+          ${STATUSES.map(s => `<option ${s===st?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </div>
+
+      <details><summary>업로드 결과 · 성과 메모 수정</summary>
+        <div class="edit">
+          <div><label>업로드 결과 (URL, 게시 시각)</label><textarea id="up-${esc(t.id)}">${esc(t.upload_result||"")}</textarea></div>
+          <div><label>성과 메모 (조회수, 유지율, 피드백)</label><textarea id="pm-${esc(t.id)}">${esc(t.performance_memo||"")}</textarea></div>
+          <div><button class="btn small" data-save="${esc(t.id)}">저장</button></div>
+        </div>
+      </details>
+
+      <div class="meta">최근 수정 · ${esc(whoLabel(t.updated_by)||"—")} · ${esc((t.updated_at||"").replace("T"," ").slice(0,16))}</div>
+    </article>`;
+  }).join("") : `<div class="empty">이 상태의 작업이 아직 없어요.</div>`;
+
+  /* 메모 */
+  const memos = Object.values(DATA.memos||{}).sort((a,b)=> String(b.created_at||"").localeCompare(String(a.created_at||"")));
+  el("memos").innerHTML = memos.length ? memos.map(m => `
+    <div class="memo">
+      <div class="mh"><span class="author a-${esc(m.author)}">${esc(m.author)}</span><time>${esc((m.created_at||"").replace("T"," ").slice(0,16))}</time></div>
+      <p>${esc(m.message)}</p>
+    </div>`).join("") : `<div class="empty">아직 메모가 없어요.</div>`;
+}
+
+/* ===== 이벤트 ===== */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-f],[data-approve],[data-save]");
+  if(!t) return;
+  if(t.dataset.f !== undefined){ FILTER = t.dataset.f; render(); window.scrollTo({top:el("tasks").offsetTop-70, behavior:"smooth"}); }
+  else if(t.dataset.approve){ approve(t.dataset.approve); }
+  else if(t.dataset.save){ saveNote(t.dataset.save); }
+});
+document.addEventListener("change", e => {
+  const s = e.target.closest("[data-status]");
+  if(s) setStatus(s.dataset.status, s.value);
+});
+el("refresh").addEventListener("click", () => { load(); toast("새로고침했어요"); });
+el("addTask").addEventListener("click", addTask);
+el("addMemo").addEventListener("click", addMemo);
+el("dbUrl").textContent = DB_URL;
+
+load();
+connectLive();
+</script>
+</body>
+</html>
