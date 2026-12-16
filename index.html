@@ -278,10 +278,24 @@ function connectLive(){
     es = new EventSource(ROOT + ".json");
     es.addEventListener("put", ev => {
       const p = JSON.parse(ev.data);
-      DATA = {tasks:(p.data&&p.data.tasks)||{}, memos:(p.data&&p.data.memos)||{}};
-      render(); setSync("live","실시간 연결됨");
+      /* path가 "/"일 때만 전체 스냅샷. 자식 경로 변경은 서버에서 다시 읽어 병합한다 */
+      if(p.path === "/"){
+        DATA = {tasks:(p.data&&p.data.tasks)||{}, memos:(p.data&&p.data.memos)||{}};
+        render(); setSync("live","실시간 연결됨");
+      }else{
+        load();
+      }
     });
-    es.addEventListener("patch", ev => { load(); });
+    es.addEventListener("patch", ev => {
+      const p = JSON.parse(ev.data);
+      if(p.path === "/"){
+        if(p.data && p.data.tasks) DATA.tasks = p.data.tasks;
+        if(p.data && p.data.memos) DATA.memos = p.data.memos;
+        render(); setSync("live","실시간 연결됨");
+      }else{
+        load();
+      }
+    });
     es.onerror = () => { setSync("off","재연결 중…"); };
     es.onopen = () => setSync("live","실시간 연결됨");
   }catch(e){ /* EventSource 미지원 시 폴링만 */ }
