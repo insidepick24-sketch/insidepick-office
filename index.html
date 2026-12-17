@@ -1082,6 +1082,16 @@ const fmtTime = iso => {
   const m = String(iso||"").match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   return m ? `${+m[2]}/${+m[3]} ${m[4]}:${m[5]}` : String(iso||"").replace("T"," ").slice(0,16);
 };
+function renderMsgBody(raw){
+  let s = esc(raw);
+  s = s.replace(/!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)/g, (_, alt, url) =>
+    `<a href="${url}" target="_blank" rel="noopener" style="display:block;margin:8px 0 4px"><img src="${url}" alt="${alt}" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid #E3E9F3"></a>`
+  );
+  s = s.replace(/(^|[\s(>])((https?:\/\/[^\s<)"]+))/g, (m, pre, url) =>
+    pre.endsWith('"') ? m : `${pre}<a href="${url}" target="_blank" rel="noopener" style="color:var(--blue);word-break:break-all">${url}</a>`
+  );
+  return s;
+}
 function renderChat(memos){
   const list = el("chatList");
   const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 140;
@@ -1094,7 +1104,7 @@ function renderChat(memos){
       <div class="avatar av-${esc(key)}" aria-hidden="true">${initial}</div>
       <div class="msg-main">
         <div class="msg-top"><b>${esc(personName(m.author))}</b><time>${esc(fmtTime(m.created_at))}</time></div>
-        <p>${esc(m.message)}</p>
+        <p>${renderMsgBody(m.message)}</p>
       </div>
     </div>`;
   }).join("") : `<div class="empty">아직 메시지가 없어요. 아래에서 첫 메시지를 남겨 보세요.</div>`;
