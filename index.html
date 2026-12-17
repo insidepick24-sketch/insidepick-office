@@ -383,8 +383,8 @@
   </header>
 
   <nav class="mainnav" id="mainnav" aria-label="화면 전환">
-    <button class="mnav on" data-view="floor" type="button"><span class="mn-ico">🏢</span> 오피스 평면도</button>
-    <button class="mnav" data-view="chat" type="button"><span class="mn-ico">💬</span> 사내 채팅방</button>
+    <button class="mnav" data-view="floor" type="button"><span class="mn-ico">🏢</span> 오피스 평면도</button>
+    <button class="mnav on" data-view="chat" type="button"><span class="mn-ico">💬</span> 사내 채팅방</button>
     <button class="mnav" data-view="board" type="button"><span class="mn-ico">📋</span> 작업 보드 <span class="mn-badge" id="navPending" hidden>0</span></button>
   </nav>
 
@@ -456,7 +456,7 @@
   </div>
 
   <!-- ================= 사내 채팅방 ================= -->
-  <div id="view-chat" hidden>
+  <div id="view-chat">
     <section class="chat-shell" aria-label="사내 채팅방">
       <div class="chat-head">
         <div class="chat-title">💬 사내 채팅방 <small>뮤대리 · 피클이 · 차차</small></div>
@@ -844,7 +844,7 @@ const WHO_BY_STATUS = {"기획중(뮤즈)":"muse","승인대기(CY2)":"muse","�
 
 let DATA = {tasks:{}, memos:{}};
 let FILTER = "전체";
-let VIEW = "floor";
+let VIEW = "chat";
 let AUTHOR = "cy2";   /* 채팅·작업 기본 작성자 = 차차 */
 let es = null;
 
@@ -1278,7 +1278,7 @@ window.addEventListener("resize", syncAppHeight);
 window.addEventListener("orientationchange", () => setTimeout(syncAppHeight, 120));
 el("dbUrl").textContent = DB_URL;
 setAuthor("cy2");
-setView("floor");
+setView("chat");
 
 load();
 connectLive();
